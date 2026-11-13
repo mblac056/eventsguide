@@ -55,3 +55,32 @@ describe('sheetDataFromPayload', () => {
     expect(sheetDataFromPayload(gridWithLink('  ', 'https://example.com/map.png'), false).customLink).toBeUndefined();
   });
 });
+
+describe('relative dates (sample event)', () => {
+  const payload: BoardDetail = {
+    title: 'Sample Event',
+    tabs: [
+      {
+        title: 'Schedule',
+        values: [
+          ['venue', 'item', 'item details', 'date', 'start time', 'end time'],
+          ['Main Stage', 'Today Act', '', '0', '1:00 PM', '2:00 PM'],
+          ['Main Stage', 'Tomorrow Act', '', '1', '1:00 PM', '2:00 PM'],
+          ['Main Stage', 'Day Three Act', '', '2', '9:00 AM', '10:00 AM'],
+        ],
+      },
+    ],
+  };
+
+  it('treats 0 as today, 1 as tomorrow, and so on', () => {
+    const data = sheetDataFromPayload(payload, false, { relativeDates: true });
+    const today = new Date();
+    const byItem = Object.fromEntries(data.events[0].slots.map((s) => [s.item, s.start]));
+    const dayOf = (offset: number) =>
+      new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset).toDateString();
+    expect(byItem['Today Act'].toDateString()).toBe(dayOf(0));
+    expect(byItem['Tomorrow Act'].toDateString()).toBe(dayOf(1));
+    expect(byItem['Day Three Act'].toDateString()).toBe(dayOf(2));
+    expect(byItem['Day Three Act'].getHours()).toBe(9);
+  });
+});

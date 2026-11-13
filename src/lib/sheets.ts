@@ -3,6 +3,7 @@ import { MOCK_EVENTS } from './mockData';
 import { buildEvent, sheetDataFromPayload } from './parse';
 import { slugify } from './slug';
 import type { SheetData } from '../types';
+import { SAMPLE_EVENT_SLUG } from '../config';
 
 export class NotFoundError extends Error {
   constructor(message = 'Not found.') {
@@ -74,5 +75,7 @@ export async function loadBoard(slug: string): Promise<SheetData> {
     if (slug === MOCK_BOARD_SLUG) return mockSheetData();
     throw new NotFoundError();
   }
-  return sheetDataFromPayload(live, false);
+  return sheetDataFromPayload(live, false, {
+    relativeDates: slug === SAMPLE_EVENT_SLUG,
+  });
 }

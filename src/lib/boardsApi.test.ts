@@ -71,6 +71,18 @@ describe('handleBoardsRequest', () => {
     });
   });
 
+  it('hides the sample event from the list but still serves it by slug', async () => {
+    const withSample = client({
+      listSpreadsheets: async () => [...files, { id: 'sheet-sample', name: 'Sample Event' }],
+    });
+    const list = await get('/api/boards', withSample);
+    const body = (await list.json()) as { boards: { slug: string }[] };
+    expect(body.boards.map((b) => b.slug)).not.toContain('sample-event');
+
+    const detail = await get('/api/boards/sample-event', withSample);
+    expect(detail.status).toBe(200);
+  });
+
   it('returns 404 for an unknown slug', async () => {
     const res = await get('/api/boards/no-such-board', client());
     expect(res.status).toBe(404);

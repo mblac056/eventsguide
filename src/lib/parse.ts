@@ -102,7 +102,30 @@ function customLinkFromValues(values: string[][]): SheetData['customLink'] {
   return { label, href };
 }
 
-export function sheetDataFromPayload(payload: BoardDetail, isMock: boolean): SheetData {
+/**
+ * Rewrite whole-number date cells as day offsets from `anchor`
+ * (0 = today, 1 = tomorrow, -1 = yesterday). Other values are left alone.
+ */
+export function applyRelativeDates(rows: RawRow[], anchor: Date): RawRow[] {
+  return rows.map((row) => {
+    const m = /^\s*(-?\d+)\s*$/.exec(row.date ?? '');
+    if (!m) return row;
+    const d = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + Number(m[1]));
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    return { ...row, date: iso };
+  });
+}
+
+export interface SheetParseOptions {
+  /** Treat the date column as day offsets from today (used by the sample board). */
+  relativeDates?: boolean;
+}
+
+export function sheetDataFromPayload(
+  payload: BoardDetail,
+  isMock: boolean,
+  options: SheetParseOptions = {},
+): SheetData {
   const first = payload.tabs[0];
   if (!first) {
     throw new Error(
@@ -112,7 +135,9 @@ export function sheetDataFromPayload(payload: BoardDetail, isMock: boolean): She
   }
 
   const anchor = new Date();
-  const event = buildEvent(first.title, rowsFromValues(first.values), anchor);
+  let rows = rowsFromValues(first.values);
+  if (options.relativeDates) rows = applyRelativeDates(rows, anchor);
+  const event = buildEvent(first.title, rows, anchor);
   if (event.slots.length === 0) {
     throw new Error(
       'Connected to the schedule but found no usable rows. Check that tabs have ' +

@@ -19,3 +19,10 @@ export interface ColumnMap {
   startTime: number;
   endTime: number;
 }
+
+/**
+ * Demo board shown to clients. It is left off the homepage list but still
+ * reachable at /sample-event, and its date column holds day offsets
+ * (0 = today, 1 = tomorrow, …) so it never goes stale.
+ */
+export const SAMPLE_EVENT_SLUG = 'sample-event';

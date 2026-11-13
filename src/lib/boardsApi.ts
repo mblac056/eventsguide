@@ -1,3 +1,4 @@
+import { SAMPLE_EVENT_SLUG } from '../config';
 import { uniqueSlugs } from './slug';
 
 export interface SpreadsheetFile {
@@ -86,7 +87,11 @@ export async function handleBoardsRequest(req: Request, env: BoardsEnv): Promise
     const boards = await catalog(env);
     if (route.kind === 'list') {
       return json(
-        { boards: boards.map(({ title, slug }) => ({ title, slug })) },
+        {
+          boards: boards
+            .filter((board) => board.slug !== SAMPLE_EVENT_SLUG)
+            .map(({ title, slug }) => ({ title, slug })),
+        },
         200,
       );
     }
