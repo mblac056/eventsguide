@@ -1,4 +1,5 @@
 import type { NowEvent, Slot, Venue } from '../types';
+import { sameDay } from './time';
 
 export interface VenueState {
   venue: string;
@@ -93,4 +94,16 @@ export function eventBounds(event: NowEvent): { start: Date; end: Date } | null 
     end = Math.max(end, s.end.getTime());
   }
   return { start: new Date(start), end: new Date(end) };
+}
+
+/** The day or days an event runs, e.g. "Saturday, September 13 – Sunday, September 14". */
+export function formatEventDates(event: NowEvent): string {
+  if (!event.slots.length) return '';
+  // Use start times only, so a show that ends after midnight doesn't add a day.
+  const starts = event.slots.map((s) => s.start.getTime());
+  const first = new Date(Math.min(...starts));
+  const last = new Date(Math.max(...starts));
+  const label = (d: Date) =>
+    d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+  return sameDay(first, last) ? label(first) : `${label(first)} – ${label(last)}`;
 }

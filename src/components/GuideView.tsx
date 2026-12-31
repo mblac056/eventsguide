@@ -5,9 +5,9 @@ import { formatTime } from '../lib/time';
 import { Highlight } from './Highlight';
 
 const PX_PER_MIN = 4;
-const LABEL_WIDTH = 168;
-const HEADER_HEIGHT = 48;
-const ROW_HEIGHT = 88;
+const LABEL_WIDTH = 136;
+const HEADER_HEIGHT = 40;
+const ROW_HEIGHT = 68;
 const PAD_MIN = 30;
 
 interface GuideViewProps {
@@ -69,7 +69,7 @@ export function GuideView({ event, cursor, query }: GuideViewProps) {
   const nowLeft = LABEL_WIDTH + minutesFrom(cursor) * PX_PER_MIN;
   const rows = event.venues.map((venue) => {
     const packed = packSlots(venue.slots);
-    const height = Math.max(ROW_HEIGHT, packed.lanes * 72 + 12);
+    const height = Math.max(ROW_HEIGHT, packed.lanes * 58 + 10);
     return { venue, packed, height };
   });
   const bodyHeight = rows.reduce((sum, row) => sum + row.height, 0);

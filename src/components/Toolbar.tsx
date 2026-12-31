@@ -1,4 +1,5 @@
-import { formatTime } from '../lib/time';
+import { formatTime, sameDay } from '../lib/time';
+import { CloseIcon, RefreshIcon, SearchIcon } from './Icons';
 
 export type ViewMode = 'now' | 'guide';
 
@@ -11,15 +12,7 @@ interface ToolbarProps {
   isLive: boolean;
   onShift: (minutes: number) => void;
   onNow: () => void;
-  customLink?: { label: string; href: string };
-}
-
-function sameDay(a: Date, b: Date): boolean {
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  );
+  onRefresh: () => void;
 }
 
 export function Toolbar({
@@ -31,7 +24,7 @@ export function Toolbar({
   isLive,
   onShift,
   onNow,
-  customLink,
+  onRefresh,
 }: ToolbarProps) {
   const dayLabel = sameDay(cursor, new Date())
     ? 'Today'
@@ -39,57 +32,14 @@ export function Toolbar({
 
   return (
     <div className="toolbar">
-      <div className="toolbar__group toolbar__search">
-        <span className="toolbar__search-icon" aria-hidden>
-          ⌕
-        </span>
-        <input
-          type="search"
-          className="toolbar__input"
-          placeholder="Search acts, venues, details…"
-          value={query}
-          onChange={(e) => onQueryChange(e.target.value)}
-          aria-label="Search the schedule"
-        />
-        {query && (
-          <button className="toolbar__clear" onClick={() => onQueryChange('')} aria-label="Clear search">
-            ✕
-          </button>
-        )}
-      </div>
-
-      <div className="toolbar__group toolbar__scrub">
-        <button className="scrub__btn" onClick={() => onShift(-60)} title="Back 1 hour">
-          «
-        </button>
-        <button className="scrub__btn" onClick={() => onShift(-15)} title="Back 15 minutes">
-          ‹
-        </button>
-        <button
-          className={`scrub__time ${isLive ? 'is-live' : ''}`}
-          onClick={onNow}
-          title={isLive ? 'Showing live now' : 'Jump back to now'}
-        >
-          <span className="scrub__dot" aria-hidden />
-          <span className="scrub__clock">{formatTime(cursor)}</span>
-          <span className="scrub__day">{isLive ? 'LIVE' : dayLabel}</span>
-        </button>
-        <button className="scrub__btn" onClick={() => onShift(15)} title="Forward 15 minutes">
-          ›
-        </button>
-        <button className="scrub__btn" onClick={() => onShift(60)} title="Forward 1 hour">
-          »
-        </button>
-      </div>
-
-      <div className="toolbar__group toolbar__view" role="tablist" aria-label="View mode">
+      <div className="toolbar__view" role="tablist" aria-label="View mode">
         <button
           role="tab"
           aria-selected={view === 'now'}
           className={`view__btn ${view === 'now' ? 'is-active' : ''}`}
           onClick={() => onViewChange('now')}
         >
-          On Now
+          On now
         </button>
         <button
           role="tab"
@@ -99,17 +49,51 @@ export function Toolbar({
         >
           Guide
         </button>
-        {customLink && (
-          <a
-            className="view__btn mapbtn"
-            href={customLink.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {customLink.label}
-          </a>
+      </div>
+
+      <div className="toolbar__scrub" role="group" aria-label="Time shown">
+        <button className="scrub__btn" onClick={() => onShift(-60)} aria-label="Back 1 hour">
+          −1h
+        </button>
+        <button className="scrub__btn" onClick={() => onShift(-15)} aria-label="Back 15 minutes">
+          −15m
+        </button>
+        <button
+          className={`scrub__time ${isLive ? 'is-live' : ''}`}
+          onClick={onNow}
+          title={isLive ? 'Showing live now' : 'Jump back to now'}
+        >
+          <span className="scrub__clock">{formatTime(cursor)}</span>
+          <span className="scrub__day">{isLive ? 'Live' : `${dayLabel} · back to live`}</span>
+        </button>
+        <button className="scrub__btn" onClick={() => onShift(15)} aria-label="Forward 15 minutes">
+          +15m
+        </button>
+        <button className="scrub__btn" onClick={() => onShift(60)} aria-label="Forward 1 hour">
+          +1h
+        </button>
+      </div>
+
+      <div className="toolbar__search">
+        <SearchIcon className="toolbar__search-icon" />
+        <input
+          type="search"
+          className="toolbar__input"
+          placeholder="Search the schedule"
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
+          aria-label="Search the schedule"
+        />
+        {query && (
+          <button className="iconbtn toolbar__clear" onClick={() => onQueryChange('')} aria-label="Clear search">
+            <CloseIcon />
+          </button>
         )}
       </div>
+
+      <button className="iconbtn" onClick={onRefresh} title="Refresh schedule" aria-label="Refresh schedule">
+        <RefreshIcon />
+      </button>
     </div>
   );
 }
