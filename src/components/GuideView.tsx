@@ -78,7 +78,11 @@ export function GuideView({ event, cursor, query }: GuideViewProps) {
     <div className="guide" ref={scrollRef}>
       <div
         className="guide__inner"
-        style={{ width: innerWidth, ['--row-h' as string]: `${ROW_HEIGHT}px` }}
+        style={{
+          width: innerWidth,
+          ['--row-h' as string]: `${ROW_HEIGHT}px`,
+          ['--label-w' as string]: `${LABEL_WIDTH}px`,
+        }}
       >
         <div className="guide__header" style={{ height: HEADER_HEIGHT }}>
           <div className="guide__corner" style={{ width: LABEL_WIDTH }}>
@@ -132,11 +136,15 @@ export function GuideView({ event, cursor, query }: GuideViewProps) {
                         }}
                         title={`${slot.item} · ${formatTime(slot.start)}–${formatTime(slot.end)}`}
                       >
-                        <div className="block__title">
-                          <Highlight text={slot.item} query={query} />
-                        </div>
-                        <div className="block__time">
-                          {formatTime(slot.start)}–{formatTime(slot.end)}
+                        <div className="block__clip">
+                          <div className="block__text">
+                            <div className="block__title">
+                              <Highlight text={slot.item} query={query} />
+                            </div>
+                            <div className="block__time">
+                              {formatTime(slot.start)}–{formatTime(slot.end)}
+                            </div>
+                          </div>
                         </div>
                       </div>
                     );
