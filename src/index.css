@@ -1,29 +1,26 @@
 :root {
-  --ink: #171412;
-  --bg: #fff1dc;
-  --bg-2: #ffe4b8;
-  --panel: #ffffff;
-  --panel-2: #fff7ea;
-  --line: #171412;
-  --text: #171412;
-  --muted: #5c554c;
-  --muted-2: #7a7268;
-  --brand: #fa5a01;
-  --brand-2: #275dc1;
-  --live: #ff5a00;
-  --accent: #ff5a00;
-  --mark: #ffe14a;
-  --on-brand: #ffffff;
-  --danger: #d0122d;
-  --shadow: 4px 4px 0 #171412;
-  --shadow-sm: 1px 1px 0 #171412;
-  --border: 2px solid #171412;
+  --ink: #12324a;
+  --muted: #4a6578;
+  --sky: #eef7fb;
+  --sky-deep: #dcedf5;
+  --paper: #ffffff;
+  --line: #c9dde7;
+  --ground: #cfe8d8;
+  --orange: #fa5a01;
+  --orange-text: #b84000;
+  --yellow: #ffc94d;
+  --pink: #f49ab0;
+  --teal: #5bb5b0;
+  --danger: #b3132b;
 
-  --radius: 16px;
-  --radius-sm: 12px;
+  --display: 'Elsie', Georgia, serif;
 
   color-scheme: light;
-  font-family: Open Sans, 'Segoe UI', system-ui, sans-serif;
+  accent-color: var(--orange);
+  font-family: 'Figtree Variable', system-ui, sans-serif;
+  line-height: 1.5;
+  /* Elsie's ornamental st/ct ligatures read as smudges at small sizes. */
+  font-variant-ligatures: none;
 }
 
 * {
@@ -37,18 +34,34 @@ body,
   margin: 0;
 }
 
+html {
+  background: var(--ground);
+}
+
 body {
-  background: linear-gradient(to left, #10446f, #062d4d 100%);
-  color: var(--text);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
 
 button {
-  font-family: inherit;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
 }
 
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 ::selection {
-  background: var(--mark);
+  background: var(--yellow);
   color: var(--ink);
 }

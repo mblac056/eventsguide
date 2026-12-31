@@ -35,8 +35,8 @@ Notes:
   time-of-day values are treated as happening today.
 - A missing end time defaults to a one-hour block. An end earlier than the start
   is assumed to cross midnight.
-- **Optional toolbar link:** cell **J1** is the link label and **J2** is the
-  URL. Both must be non-empty for the button to appear in the toolbar.
+- **Optional event link:** cell **J1** is the link label and **J2** is the
+  URL. Both must be non-empty for the button to appear under the event name.
 
 ## Quick start
 
@@ -84,15 +84,18 @@ Each new spreadsheet in the folder appears on the homepage as its title, at a
 ## Using Events Guide
 
 - **Homepage**: every event (spreadsheet title) as a link.
-- **On Now** view: one card per venue showing what's playing right now, a
-  progress bar, what's up next, and later items.
+- **Event pages** lead with the event's own name, dates and link. Events Guide's
+  own links (all events, terms & privacy) live in the footer.
+- **On Now** view: one section per venue showing what's playing right now, a
+  progress line, what's up next, and later items.
 - **Guide** view: a classic TV-guide timeline (venues down the side, time across
   the top) with a red "now" line.
 - **Time scrubber**: jump back/forward by 15 minutes or an hour to preview the
-  schedule at another moment. Hit the time pill to snap back to **LIVE**.
+  schedule at another moment. Hit the time to snap back to **LIVE**.
 - **Search**: filter across acts, venues, and details; matches are highlighted.
-- **Custom link**: optional toolbar button from sheet cells J1/J2 (when both are set).
-- **↻**: refresh the list or the open schedule.
+- **Custom link**: optional button under the event name, from sheet cells J1/J2 (when both are set).
+- **Refresh**: reload the open schedule.
+- `/terms` is the terms & privacy page, so don't title an event just "Terms".
 
 ## Scripts
 

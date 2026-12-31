@@ -1,6 +1,7 @@
 import type { Slot, Venue } from '../types';
 import { formatRange, formatUntil, formatWhen } from '../lib/time';
 import { slotProgress, venueState } from '../lib/schedule';
+import { Balloon } from './Balloon';
 import { Highlight } from './Highlight';
 
 interface ChannelCardProps {
@@ -13,9 +14,9 @@ export function ChannelCard({ venue, cursor, query }: ChannelCardProps) {
   const { current, next, later } = venueState(venue, cursor);
   const live = current.length > 0;
 
-  let status = 'WRAPPED';
-  if (live) status = current.length > 1 ? `${current.length} ON NOW` : 'ON NOW';
-  else if (next) status = 'UP NEXT';
+  let status = 'Wrapped';
+  if (live) status = current.length > 1 ? `${current.length} on now` : 'On now';
+  else if (next) status = 'Up next';
 
   return (
     <article className={`channel ${live ? 'channel--live' : 'channel--idle'}`}>
@@ -89,11 +90,9 @@ function SlotBlock({
       <div className="now__time">{formatRange(slot.start, slot.end, cursor)}</div>
       {kind === 'live' && (
         <>
-          <div className="progress" aria-hidden>
-            <div
-              className="progress__bar"
-              style={{ width: `${Math.round(slotProgress(slot, cursor) * 100)}%` }}
-            />
+          <div className="progress" style={{ ['--at' as string]: slotProgress(slot, cursor) }} aria-hidden>
+            <div className="progress__bar" />
+            <Balloon className="progress__balloon" />
           </div>
           <div className="now__ends">Ends in {formatUntil(cursor, slot.end)}</div>
         </>

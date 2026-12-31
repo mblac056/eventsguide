@@ -25,7 +25,7 @@ export function NowView({ event, cursor, query }: NowViewProps) {
 
   if (venues.length === 0) {
     return (
-      <div className="empty" style={{ color: 'white' }}>
+      <div className="empty">
         {query
           ? `No items match “${query}”.`
           : 'Nothing on now or coming up for this event.'}

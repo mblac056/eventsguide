@@ -210,13 +210,14 @@ export function formatRange(start: Date, end: Date, relativeTo?: Date): string {
   return `${startLabel} – ${endLabel}`;
 }
 
-/** Human "in 25 min" / "2h 10m" style label for a future instant. */
+/** Human "in 25 min" / "2h 10m" / "3 days" style label for a future instant. */
 export function formatUntil(from: Date, to: Date): string {
   const ms = to.getTime() - from.getTime();
   if (ms <= 0) return 'now';
   const mins = Math.round(ms / 60000);
   if (mins < 60) return `${mins} min`;
   const h = Math.floor(mins / 60);
+  if (h >= 48) return `${Math.round(h / 24)} days`;
   const m = mins % 60;
   return m ? `${h}h ${m}m` : `${h}h`;
 }
